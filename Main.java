@@ -1,6 +1,5 @@
 import java.io.IOException;
 
-
 public class Main {
     public static void main() {
         String input = null;
@@ -15,5 +14,6 @@ public class Main {
 
         CountStatsCollector.printStats(input);
         LetterStatsCollector.printStats(input);
+        WordStatsCollector.printStats(input);
     }
 }

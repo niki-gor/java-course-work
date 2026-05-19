@@ -18,15 +18,16 @@ class LetterStatsCollector {
             }
         }
 
-        System.out.println("Количество английских букв:");
+        System.out.println("Количество латинских букв:");
         for (char i = EnglishFirstUppercaseLetter; i <= EnglishLastUppercaseLetter; i++) {
             System.out.printf("%c:%d  ", i, englishLetters[i - EnglishFirstUppercaseLetter]);
         }
-
         System.out.println();
+
         System.out.println("Количество русских букв:");
         for (char i = RussianFirstUppercaseLetter; i <= RussianLastUppercaseLetter; i++) {
             System.out.printf("%c:%d  ", i, russianLetters[i - RussianFirstUppercaseLetter]);
         }
+        System.out.println();
     }
 }

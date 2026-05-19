@@ -1,19 +1,16 @@
-import java.util.StringTokenizer;
-
 class CountStatsCollector {
     static int countWords(String text) {
         int wordCount = 0;
 
-        StringTokenizer tokenizer = new StringTokenizer(text, " ");
-
-        while (tokenizer.hasMoreTokens()) {
-            String token = tokenizer.nextToken();
-            for (int i = 0; i < token.length(); i++) {
-                if (Character.isAlphabetic(token.charAt(i))) {
-                    wordCount++;
-                    break;
-                }
+        for (int i = 0; i < text.length(); i++) {
+            if (!Character.isAlphabetic(text.charAt(i))) {
+                continue;
             }
+
+            wordCount++;
+            do {
+                i++;
+            } while (i < text.length() && Character.isAlphabetic(text.charAt(i)));
         }
 
         return wordCount;
@@ -22,16 +19,15 @@ class CountStatsCollector {
     static int countSentences(String text) {
         int sentenceCount = 0;
 
-        StringTokenizer tokenizer = new StringTokenizer(text, ".?!");
-
-        while (tokenizer.hasMoreTokens()) {
-            String token = tokenizer.nextToken();
-            for (int i = 0; i < token.length(); i++) {
-                if (Character.isAlphabetic(token.charAt(i))) {
-                    sentenceCount++;
-                    break;
-                }
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i)  != '.' && text.charAt(i) != '?' && text.charAt(i) != '!') {
+                continue;
             }
+
+            sentenceCount++;
+            do {
+                i++;
+            } while (i < text.length() && (text.charAt(i) == '.' || text.charAt(i) == '?' || text.charAt(i) == '!'));
         }
 
         return sentenceCount;
