@@ -1,14 +1,10 @@
 import java.util.StringTokenizer;
 
-class CountStatsCollector extends StatsCollector {
-    CountStatsCollector(String text) {
-        super(text);
-    }
-
-    int countWords() {
+class CountStatsCollector {
+    static int countWords(String text) {
         int wordCount = 0;
 
-        StringTokenizer tokenizer = new StringTokenizer(this.getText(), " ");
+        StringTokenizer tokenizer = new StringTokenizer(text, " ");
 
         while (tokenizer.hasMoreTokens()) {
             String token = tokenizer.nextToken();
@@ -23,10 +19,10 @@ class CountStatsCollector extends StatsCollector {
         return wordCount;
     }
 
-    int countSentences() {
+    static int countSentences(String text) {
         int sentenceCount = 0;
 
-        StringTokenizer tokenizer = new StringTokenizer(this.getText(), ".?!");
+        StringTokenizer tokenizer = new StringTokenizer(text, ".?!");
 
         while (tokenizer.hasMoreTokens()) {
             String token = tokenizer.nextToken();
@@ -41,10 +37,9 @@ class CountStatsCollector extends StatsCollector {
         return sentenceCount;
     }
 
-    @Override
-    public void printStats() {
-        System.out.printf("Количество слов: %s\n", this.countWords());
-        System.out.printf("Количество предложений: %s\n", this.countSentences());
-        System.out.printf("Количество символов: %s\n", this.getText().length());
+    public static void printStats(String text) {
+        System.out.printf("Количество слов: %s\n", countWords(text));
+        System.out.printf("Количество предложений: %s\n", countSentences(text));
+        System.out.printf("Количество символов: %s\n", text.length());
     }
 }

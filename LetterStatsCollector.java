@@ -1,21 +1,16 @@
-class LetterStatsCollector extends StatsCollector {
-    LetterStatsCollector(String text) {
-        super(text);
-    }
-
+class LetterStatsCollector {
     static final char EnglishFirstUppercaseLetter = 'A';
     static final char EnglishLastUppercaseLetter = 'Z';
 
     static final char RussianFirstUppercaseLetter = 'А';
     static final char RussianLastUppercaseLetter = 'Я';
 
-    @Override
-    public void printStats() {
+    public static void printStats(String text) {
         int[] englishLetters = new int[EnglishLastUppercaseLetter - EnglishFirstUppercaseLetter + 1];
         int[] russianLetters = new int[RussianLastUppercaseLetter - RussianFirstUppercaseLetter + 1];
 
-        for (int i = 0; i < this.getText().length(); i++) {
-            char uppercased = Character.toUpperCase(this.getText().charAt(i));
+        for (int i = 0; i < text.length(); i++) {
+            char uppercased = Character.toUpperCase(text.charAt(i));
             if (EnglishFirstUppercaseLetter <= uppercased && uppercased <= EnglishLastUppercaseLetter) {
                 englishLetters[uppercased - EnglishFirstUppercaseLetter]++;
             } else if (RussianFirstUppercaseLetter <= uppercased && uppercased <= RussianLastUppercaseLetter) {

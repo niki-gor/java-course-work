@@ -13,13 +13,7 @@ public class Main {
             System.exit(1);
         }
 
-        StatsCollector[] statCollectors = {
-            new CountStatsCollector(input),
-            new LetterStatsCollector(input),
-        };
-
-        for (StatsCollector statCollector : statCollectors) {
-            statCollector.printStats();
-        }
+        CountStatsCollector.printStats(input);
+        LetterStatsCollector.printStats(input);
     }
 }
